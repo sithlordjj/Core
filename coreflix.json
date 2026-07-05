@@ -1,0 +1,50 @@
+{
+  "app": "Coreflix",
+  "version": "1.0.0",
+  "baseUrl": "https://coreflix.tv",
+  "api": {
+    "endpoint": "https://api.coreflix.tv",
+    "version": "v1",
+    "timeout": 30000,
+    "retryAttempts": 3
+  },
+  "streaming": {
+    "defaultQuality": "1080p",
+    "supportedQualities": ["480p", "720p", "1080p", "4K"],
+    "bufferSize": 5242880,
+    "enableAdaptiveBitrate": true
+  },
+  "authentication": {
+    "provider": "oauth2",
+    "tokenExpiration": 3600,
+    "refreshTokenExpiration": 2592000
+  },
+  "features": {
+    "downloads": true,
+    "offline": true,
+    "subtitles": true,
+    "multiProfile": true,
+    "watchlist": true
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "environment": "production",
+    "debug": false
+  },
+  "database": {
+    "type": "mongodb",
+    "uri": "mongodb://localhost:27017/coreflix",
+    "pool": 10
+  },
+  "cache": {
+    "enabled": true,
+    "provider": "redis",
+    "ttl": 3600
+  },
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "output": "console"
+  }
+}
